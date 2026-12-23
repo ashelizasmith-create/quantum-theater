@@ -15,12 +15,12 @@ window.FORM = {
     before: "We've had this conversation before. It went differently.",
     after: "That's the end of my shift. Get home safe, and please check it's your coat."
   },
-  version: "v10",
+  version: "v11",
   updated: "23 December 2026",
   parts: [
-    { id: "practical", aside: "Hi. I'm on the coat check until five. I'll take your name, your number, and anything heavy.", form: "before", title: "The practical", intro: "", questions: [
+    { id: "practical", aside: "Hi. I'm on the coat check until five. I'll take your name, your number, and anything heavy.", form: "before", title: "The practical", intro: "We need two things here: your email, and an answer on consent. Everything else can stay blank.", questions: [
       { id: "name", text: "Name and pronouns", type: "line", voice: false },
-      { id: "email", text: "Email", type: "email", voice: false },
+      { id: "email", text: "Email", need: "Please add your email, so your ticket can reach you.", hint: "We'll send you a ticket code, in case you want to change or take back your answers.", type: "email", voice: false },
       { id: "phone", text: "A phone number, if we can text you the day of", type: "tel", voice: false },
       { id: "session", text: "Which session you're signing up for, if any", hint: "“No session, just submitting from a distance” is a valid answer.", type: "line", voice: false },
       { id: "access", text: "Anything we should know about access, mobility, hearing, light, food" },
@@ -29,18 +29,20 @@ window.FORM = {
       { id: "done-before", text: "Have you done anything like this before?", hint: "Improv, LARP, tabletop RPG, podcast, live performance, a long train ride with a stranger that went somewhere." },
       { id: "quantum-feel", reply: ["Perfect. The particles are also new here.", "That's how it gets you.", "Good. Nobody has finished it.", "Please check them with your umbrella."], text: "How do you feel about quantum mechanics?", type: "choice", voice: false, options: ["Totally new to me", "Vaguely curious", "I've read some", "I have strong opinions"] },
       { id: "quantum-line", reply: ["Excuse me. This is a coat check.", "Done. Check your pockets for somebody else's keys.", "Looking away now.", "We're going to need a bigger coat rack.", "Understood. They've been spoken to."], text: "Which line works on you?", type: "choice", voice: false, options: ["Two-slit me up, baby", "Let's get entangled", "Don't look at me, I'll collapse", "All of them at once", "None. Please keep your particles to yourself."] },
-      { id: "consent", aside: "Serious part. No jokes for the next eight boxes. Tick only what you mean.", text: "Consent, check all that apply", type: "consent", voice: false, options: [
+      { id: "consent", aside: "Serious part. No jokes for a minute. Tick only what you mean.", text: "Consent, check all that apply", need: "Please tick at least one. “None of these” is a fine answer.", hint: "You can say no to all of it and still take part.", type: "consent", voice: false, options: [
         { id: "audio-archive", text: "Audio of my session can be used in the research archive" },
         { id: "video-archive", text: "Video can be used in the research archive" },
         { id: "use-in-session", text: "My answers below can be recombined by the system as hints, prompts, or scene seeds during the session" },
         { id: "anon-future", text: "My answers can be anonymized and used in future playtests with other strangers" },
         { id: "distance-seed", text: "I don't have a specific session booked; my answers can be used as seed material for future runs with people I'll never meet" },
         { id: "prototype", text: "I understand this is a prototype and things may break" },
-        { id: "quote-feedback", text: "My feedback from before and after the session can be quoted in notes shared with the research team (anonymized unless I say otherwise)" }
+        { id: "quote-feedback", text: "My feedback from before and after the session can be quoted in notes shared with the research team (anonymized unless I say otherwise)" },
+        { id: "consent-none", none: true, text: "None of these" }
       ] },
       // Keeps the id "voice-archive" so the script already in the Sheet needs no change.
-      { id: "imagination-archive", text: "The imagination archive", hint: "We're building a long-term archive of how people imagine: the lives they almost lived, the futures they'd share with a stranger. If you'd like your answers to be part of it, tick this box. We'll keep them with no end date, for this piece and for future research and artworks by our team. You can take them back whenever you like.", type: "consent", voice: false, options: [
-        { id: "voice-archive", text: "Yes, keep my written answers and voice notes in the imagination archive" }
+      { id: "imagination-archive", text: "The imagination archive", need: "Please choose yes or no.", hint: "We're building a long-term archive of how people imagine: the lives they almost lived, the futures they'd share with a stranger. If you'd like your answers to be part of it, tick this box. We'll keep them with no end date, for this piece and for future research and artworks by our team. You can take them back whenever you like.", type: "consent", voice: false, options: [
+        { id: "voice-archive", text: "Yes, keep my written answers and voice notes in the imagination archive" },
+        { id: "archive-none", none: true, text: "No, keep mine out of the archive" }
       ] }
     ] },
     { id: "small-true-things", form: "before", title: "Small true things", intro: "Short answers. Five words is plenty.", questions: [

@@ -53,6 +53,7 @@ button:disabled{opacity:.5;cursor:default}
 .tag.r{margin-top:14px;rotate:.5deg;animation:pop .25s ease-out}@keyframes pop{from{opacity:0;translate:-8px 0}}
 .ticket{background:var(--red);color:#1d0d0a;border-radius:14px;padding:22px 28px;margin:28px 0;max-width:440px;rotate:-1.5deg;-webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
 .ticket b{display:block;font-size:clamp(44px,13vw,60px);line-height:1.1;letter-spacing:.05em}
+.err{color:light-dark(#a81c08,#ff9d8a);font-weight:600;margin:12px 0 0}
 .nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:28px 0 64px}#msg{flex-basis:100%;margin:0}
 </style>
 <main id="form" hidden><header><div class="wrap"><div id="prog"></div><h2 id="title" tabindex="-1"></h2><p id="pintro"></p></div></header>
@@ -130,26 +131,35 @@ function body(q,upd,id){
   if(q.type==='choice'||q.type==='consent'){
     const multi=q.type==='consent';
     q.options.forEach((o,i)=>{const t=multi?o.text:o,x=el('input',{type:multi?'checkbox':'radio',name:q.id,id:id+'-'+i,checked:multi?!!S.ok[o.id]:S.a[q.id]===o});
-      x.onchange=()=>{multi?S.ok[o.id]=x.checked:S.a[q.id]=o;save();R.set()};out.push(el('label',{className:'o'},x,el('span',{textContent:t})))});
+      x.onchange=()=>{if(multi){S.ok[o.id]=x.checked;if(x.checked)q.options.forEach((p,j)=>{if(p!==o&&(p.none||o.none)){S.ok[p.id]=false;$(id+'-'+j).checked=false}})}else S.a[q.id]=o;save();R.set();clearErr(q)};out.push(el('label',{className:'o'},x,el('span',{textContent:t})))});
     out.push(R.box);return out}
   const line=['line','email','tel'].includes(q.type);
   const x=el(line?'input':'textarea',{id,value:S.a[q.id]||'',maxLength:8000});
   if(line){x.type=q.type==='line'?'text':q.type;x.autocomplete={email:'email',tel:'tel'}[q.type]||'off'}else x.rows=2;
-  x.oninput=()=>{S.a[q.id]=x.value;save();upd()};x.onchange=R.set;out.push(x);
+  x.oninput=()=>{S.a[q.id]=x.value;save();upd();clearErr(q)};x.onchange=R.set;out.push(x);
   if(q.voice!==false)out.push(voice(q,()=>{upd();R.set()}));
   out.push(R.box);return out;
+}
+// Questions with "need" must be answered. For consent, "none of these" counts.
+const lacks=q=>q.need&&(q.type==='consent'?!q.options.some(o=>S.ok[o.id]):q.type==='email'?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((S.a[q.id]||'').trim()):!has(q));
+const clearErr=q=>{const e=$('e-'+q.id);if(e&&!lacks(q))e.remove()};
+function complete(n){
+  const bad=parts[n].questions.filter(lacks);
+  bad.forEach(q=>{if(!$('e-'+q.id)){const e=el('p',{className:'err',id:'e-'+q.id,textContent:q.need});e.setAttribute('role','alert');$('w-'+q.id).append(e)}});
+  if(bad[0]){const w=$('w-'+bad[0].id);w.scrollIntoView({block:'center'});w.querySelector('input,textarea').focus({preventScroll:true})}
+  return !bad.length;
 }
 function question(p,q){
   const id='q-'+q.id;
   if(p.open==='tap'){
-    const st=el('span'),b=el('button',{type:'button'},el('span',{textContent:fill(q.text)}),st),d=el('div',{className:'b',id:id+'-b'}),w=el('div',{className:'q tap'},b,d);
+    const st=el('span'),b=el('button',{type:'button'},el('span',{textContent:fill(q.text)}),st),d=el('div',{className:'b',id:id+'-b'}),w=el('div',{className:'q tap',id:'w-'+q.id},b,d);
     const upd=()=>{const h=has(q);w.classList.toggle('has',h);st.textContent=h?'Answered':S.open[q.id]?'Close':'Answer'};
     d.append(...body(q,upd,id));const f=d.querySelector('textarea,input');f&&f.setAttribute('aria-label',q.text);
     const show=()=>{d.hidden=!S.open[q.id];b.setAttribute('aria-expanded',!d.hidden);upd()};b.setAttribute('aria-controls',d.id);
     b.onclick=()=>{S.open[q.id]=!S.open[q.id];save();show();if(!d.hidden&&f)f.focus()};show();return w}
   const group=q.type==='choice'||q.type==='consent',t=el(group?'div':'label',{textContent:fill(q.text)});
   if(group){t.className='t';t.id=id+'-t'}else t.htmlFor=id;
-  const w=el('div',{className:'q'},t,...body(q,()=>{},id));if(group){w.setAttribute('role','group');w.setAttribute('aria-labelledby',t.id)}
+  const w=el('div',{className:'q',id:'w-'+q.id},t,...body(q,()=>{},id));if(group){w.setAttribute('role','group');w.setAttribute('aria-labelledby',t.id)}
   return w;
 }
 function show(n,quiet){
@@ -171,27 +181,28 @@ async function send(){
   const say=t=>$('msg').textContent=t,qs=all(),got=qs.filter(has);
   if(!got.length)return say('There is nothing to send yet. Answer any one question first.');
   sending=true;$('next').disabled=$('back').disabled=true;$('qs').inert=true;
+  let mailed=false;
   try{
     if(!demo){
       const vs=got.filter(q=>V[q.id]);
       for(const[i,q]of vs.entries()){if(sent.has(q.id))continue;say(`Sending voice note ${i+1} of ${vs.length}. Keep this page open.`);
         await post({kind:'voice',qid:q.id,type:V[q.id].blob.type,data:await b64(V[q.id].blob)});sent.add(q.id)}
       say('Sending your answers.');
-      await post({kind:'answers',consent:S.ok,answers:got.map(q=>({id:q.id,part:q.part,question:fill(q.text),answer:(S.a[q.id]||'').trim(),voice:!!V[q.id],seconds:V[q.id]?V[q.id].s:0})),
+      const r=await post({kind:'answers',consent:S.ok,answers:got.map(q=>({id:q.id,part:q.part,question:fill(q.text),answer:(S.a[q.id]||'').trim(),voice:!!V[q.id],seconds:V[q.id]?V[q.id].s:0})),
         questions:qs.map(q=>({id:q.id,part:q.part,text:fill(q.text)}))});
-      await wipe();
+      mailed=!!r.emailed;await wipe();
     }
     const n=got.length,k=got.filter(q=>V[q.id]).length;
     $('form').hidden=true;$('done').hidden=false;
     $('dh').textContent=demo?'End of the preview':'Thank you. We have it.';
     $('dp').textContent=`${n} ${n===1?'answer':'answers'}, ${k} with a voice note.`+(demo?' Nothing was sent. Your draft is still on this device.':'');
     $('dc').textContent=S.code;if(joke){$('dt').textContent='Coat check ticket';$('dg').textContent=F.goodbye[mode];$('dg').hidden=false}
-    $('dn').textContent=(joke?'This ticket is your code. ':'This is your code. ')+'Keep it if you might want to change or withdraw your answers later.'+(C.contact?' Write to '+C.contact+' and include it.':'')+(mode==='before'&&(S.a.session||S.a.email)?' If you come to a session, a short follow-up arrives within twenty-four hours after it.':'');
+    $('dn').textContent=(joke?'This ticket is your code. ':'This is your code. ')+(mailed?'We emailed a copy to '+S.a.email.trim()+'. ':'')+'Keep it if you might want to change or withdraw your answers later.'+(C.contact?' Write to '+C.contact+' and include it.':'')+(mode==='before'&&(S.a.session||S.a.email)?' If you come to a session, a short follow-up arrives within twenty-four hours after it.':'');
     scrollTo(0,0);$('dh').focus({preventScroll:true});
   }catch(e){say('That did not go through. Your answers are safe on this device. Check your connection and press Send again.')}
   sending=false;$('next').disabled=$('back').disabled=false;$('qs').inert=false;
 }
-$('next').onclick=async()=>{if(sending)return;if(live){const f=live.finished;stop();await f}S.step<parts.length-1?show(S.step+1):send()};
+$('next').onclick=async()=>{if(sending)return;if(live){const f=live.finished;stop();await f}if(!complete(S.step))return;if(S.step<parts.length-1)return show(S.step+1);const miss=parts.findIndex(p=>p.questions.some(lacks));if(miss>=0){show(miss);return complete(miss)}send()};
 $('back').onclick=async()=>{if(live){const f=live.finished;stop();await f}if(S.step>0)show(S.step-1);else{$('form').hidden=true;$('intro').hidden=false;$('start').textContent='Continue';scrollTo(0,0)}};
 $('start').onclick=()=>show(Math.min(S.step,parts.length-1));
 $('sign').onclick=document.querySelector('#intro svg').onclick=()=>$('start').click();
