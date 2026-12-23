@@ -15,7 +15,7 @@ window.FORM = {
     before: "We've had this conversation before. It went differently.",
     after: "That's the end of my shift. Get home safe, and please check it's your coat."
   },
-  version: "v11",
+  version: "v12",
   updated: "23 December 2026",
   parts: [
     { id: "practical", aside: "Hi. I'm on the coat check until five. I'll take your name, your number, and anything heavy.", form: "before", title: "The practical", intro: "We need two things here: your email, and an answer on consent. Everything else can stay blank.", questions: [
