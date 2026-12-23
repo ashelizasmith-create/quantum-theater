@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Quantum Theater intake</title>
+<meta name="claude:search" content="A playtester intake form for Quantum Theater. People answer short questions by typing or by recording a voice note, one part at a time, and can skip anything. A deadpan coat check attendant leaves notes along the way. Bold tomato-red page with three overlapping heads and a microphone. Also called an onboarding form, questionnaire or survey.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Familjen;src:url(font.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--red:#e8452e;--bg:light-dark(#fff,#1d0d0a);--soft:light-dark(#fde4de,#38170f);--ink:light-dark(#1d0d0a,#fdeae5);--dim:light-dark(#6d4a42,#d3a89d);--line:light-dark(#d9aea4,#6d3a2e);--go:light-dark(#1f2fd6,#aab4ff);--goink:light-dark(#fff,#10133f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Familjen,system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}p{margin:0 0 14px;max-width:62ch}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:none;padding:8px 16px}
+.main{background:var(--go);color:var(--goink);border-color:var(--go);font-weight:600;padding:12px 24px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}[hidden]{display:none!important}
+.wrap{max-width:760px;margin:auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="demo" hidden style="background:var(--ink);color:var(--bg);padding:8px 16px;text-align:center;font-size:15px">Preview. Try everything, including voice. Nothing you enter is sent.</div>
+<style>
+#intro{background:var(--red);color:#1d0d0a;min-height:100vh}
+#intro .in{max-width:1080px;margin:auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 56px}
+#intro h1{font-size:clamp(36px,7vw,52px)}#intro svg{display:block;width:100%;max-height:44vh;margin:20px 0 28px}
+#intro .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 48px}
+#intro .main{background:#1d0d0a;color:#fff;border-color:#1d0d0a;margin-top:12px}#intro :focus-visible{outline-color:#fff}
+</style>
+<section id="intro"><div class="in">
+<h1>Quantum Theater</h1>
+<p id="sign" hidden style="font-size:21px;line-height:1.3;margin:12px 0 0;max-width:36ch"></p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 240 1200 660" role="img" aria-label="Three people in profile, overlapping, with a microphone between them"><defs><clipPath id="c0"><path d="M40 340C44 296 96 286 104 262 40 232 34 150 72 96 112 38 214 22 278 66 316 92 326 128 324 152L352 196C356 206 346 212 332 212L334 236 322 246 326 262C324 286 296 288 262 284 256 304 268 322 300 340Z" transform="translate(60 322.0) scale(1.7)"/></clipPath><clipPath id="c1"><path d="M40 340C44 296 96 286 104 262 40 232 34 150 72 96 112 38 214 22 278 66 316 92 326 128 324 152L352 196C356 206 346 212 332 212L334 236 322 246 326 262C324 286 296 288 262 284 256 304 268 322 300 340Z" transform="translate(1340 322.0) scale(-1.7 1.7)"/></clipPath><clipPath id="c2"><path d="M40 340C44 296 96 286 104 262 40 232 34 150 72 96 112 38 214 22 278 66 316 92 326 128 324 152L352 196C356 206 346 212 332 212L334 236 322 246 326 262C324 286 296 288 262 284 256 304 268 322 300 340Z" transform="translate(330 169.0) scale(2.15)"/></clipPath></defs><path d="M40 340C44 296 96 286 104 262 40 232 34 150 72 96 112 38 214 22 278 66 316 92 326 128 324 152L352 196C356 206 346 212 332 212L334 236 322 246 326 262C324 286 296 288 262 284 256 304 268 322 300 340Z" transform="translate(60 322.0) scale(1.7)" fill="#fbd3ca"/><path d="M40 340C44 296 96 286 104 262 40 232 34 150 72 96 112 38 214 22 278 66 316 92 326 128 324 152L352 196C356 206 346 212 332 212L334 236 322 246 326 262C324 286 296 288 262 284 256 304 268 322 300 340Z" transform="translate(1340 322.0) scale(-1.7 1.7)" fill="#1d0d0a"/><path d="M40 340C44 296 96 286 104 262 40 232 34 150 72 96 112 38 214 22 278 66 316 92 326 128 324 152L352 196C356 206 346 212 332 212L334 236 322 246 326 262C324 286 296 288 262 284 256 304 268 322 300 340Z" transform="translate(330 169.0) scale(2.15)" fill="#ffb52e"/><g clip-path="url(#c1)"><g clip-path="url(#c0)"><rect x="-900" y="-900" width="3600" height="3600" fill="#1f2fd6"/></g></g><g clip-path="url(#c2)"><g clip-path="url(#c0)"><rect x="-900" y="-900" width="3600" height="3600" fill="#1f2fd6"/></g></g><g clip-path="url(#c2)"><g clip-path="url(#c1)"><rect x="-900" y="-900" width="3600" height="3600" fill="#1f2fd6"/></g></g><g clip-path="url(#c2)"><g clip-path="url(#c1)"><g clip-path="url(#c0)"><rect x="-900" y="-900" width="3600" height="3600" fill="#ffc9f0"/></g></g></g><g transform="translate(735 560) scale(1.25)"><rect x="-6" y="40" width="12" height="400" fill="#fff"/><rect x="-28" y="-54" width="56" height="104" rx="28" fill="#fff"/><path d="M-28-20h56M-28-3h56M-28 14h56" stroke="#e8452e" stroke-width="5"/></g></svg>
+<div class="cols"><div id="introA"></div><div id="introB"></div></div>
+<button class="main" id="start">Begin</button>
+<p id="resume" hidden style="margin-top:14px">You have a draft on this device. <button id="clear" style="border-color:#1d0d0a;margin-left:6px">Erase it and start over</button></p>
+</div></section>
+<style>
+#form header{background:var(--red);color:#1d0d0a;padding:clamp(20px,4vw,36px) 0}
+#form h2{font-size:clamp(32px,6vw,44px)}#form header p{margin:14px 0 0}
+#prog{display:flex;gap:6px;margin-bottom:20px}#prog i{flex:1;height:6px;border-radius:3px;background:#1d0d0a40}#prog i.on{background:#1d0d0a}
+.q{padding:24px 0;border-bottom:1px solid var(--line)}.q>label:not(.o),.q>.t{display:block;font-size:20px;line-height:1.3;font-weight:600;text-wrap:pretty}
+.q .h{color:var(--dim);margin:6px 0 0;font-size:16px}
+.q textarea,.q input:not([type=checkbox],[type=radio]){width:100%;margin-top:12px;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);display:block}
+.q textarea{resize:vertical;field-sizing:content;min-height:78px}
+.v{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}.v audio{height:44px;flex:1 1 220px;max-width:100%}
+.v .rec{background:#b3200e;color:#fff;border-color:#b3200e;font-weight:600;font-variant-numeric:tabular-nums}
+.v .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#c92a15;margin-right:9px}.v .m{color:var(--dim);font-size:15px}
+.o{display:flex;gap:12px;align-items:flex-start;padding:11px 0;cursor:pointer;line-height:1.4}.o input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--go)}
+.tap{padding:0}.tap>button{width:100%;text-align:left;border:0;border-radius:0;padding:18px 0;font-size:20px;line-height:1.3;font-weight:600;display:flex;gap:16px;justify-content:space-between}
+.tap>button span:last-child{color:var(--dim);font-size:15px;font-weight:400;flex:none;padding-top:3px}.tap.has>button span:last-child{color:var(--go);font-weight:600}.tap .b{padding-bottom:22px}
+.tag{position:relative;background:var(--soft);border-radius:6px 18px 18px 6px;padding:14px 20px 14px 46px;margin:24px 0 0;font-size:18px;line-height:1.35;width:fit-content;max-width:100%;rotate:-.7deg}
+.tag::before{content:"";position:absolute;left:17px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--red)}
+.tag.r{margin-top:14px;rotate:.5deg;animation:pop .25s ease-out}@keyframes pop{from{opacity:0;translate:-8px 0}}
+.ticket{background:var(--red);color:#1d0d0a;border-radius:14px;padding:22px 28px;margin:28px 0;max-width:440px;rotate:-1.5deg;-webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket b{display:block;font-size:clamp(44px,13vw,60px);line-height:1.1;letter-spacing:.05em}
+.nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:28px 0 64px}#msg{flex-basis:100%;margin:0}
+</style>
+<main id="form" hidden><header><div class="wrap"><div id="prog"></div><h2 id="title" tabindex="-1"></h2><p id="pintro"></p></div></header>
+<div class="wrap"><div id="qs"></div><div class="nav"><button id="back">Back</button><button class="main" id="next">Next</button><p id="msg" role="status"></p></div></div></main>
+<main id="done" hidden style="background:var(--soft);min-height:100vh;padding:clamp(40px,10vw,100px) 0"><div class="wrap"><h1 id="dh" tabindex="-1" style="font-size:clamp(36px,7vw,52px);margin-bottom:20px"></h1><p id="dp"></p>
+<div class="ticket"><span id="dt">Your code</span><b id="dc"></b></div><p id="dn"></p><p id="dg" hidden style="font-size:22px;font-weight:600;margin-top:28px"></p></div></main>
+<script src="config.js"></script><script src="questions.js"></script>
+<script>{
+const C=window.CONFIG,F=window.FORM,$=i=>document.getElementById(i),demo=!C.endpoint;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const fill=s=>s.replaceAll('{minutes}',C.minutes);
+const m=location.hash.match(/^#after(?:-([A-Za-z0-9]{6}))?$/),mode=m?'after':'before',KEY='qt-'+mode;
+const parts=F.parts.filter(p=>p.form===mode);
+const abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',rnd=n=>[...crypto.getRandomValues(new Uint32Array(n))].map(x=>abc[x%abc.length]).join('');
+const fresh=()=>({sid:(rnd(20)).toLowerCase(),code:m&&m[1]?m[1].toUpperCase():rnd(6),step:0,a:{},ok:{},open:{}});
+let S=fresh(),V={},live=null,sent=new Set(),sending=false;
+
+// Drafts stay on this device until they are sent.
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.sid&&(!m||!m[1]||d.code===S.code))S={...S,...d}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const idb=f=>new Promise(r=>{try{const o=indexedDB.open('qt',1);o.onupgradeneeded=()=>o.result.createObjectStore('v');o.onerror=()=>r();
+  o.onsuccess=()=>{const t=o.result.transaction('v','readwrite'),q=f(t.objectStore('v'));t.oncomplete=()=>{r(q&&q.result);o.result.close()};t.onerror=()=>r()}}catch{r()}});
+const vk=id=>S.sid+'/'+id;
+const wipe=async()=>{for(const id in V)await idb(s=>s.delete(vk(id)));try{localStorage.removeItem(KEY)}catch{}};
+const all=()=>parts.flatMap(p=>p.questions.map(q=>({...q,part:p.title})));
+const has=q=>!!(S.a[q.id]||'').trim()||!!V[q.id];
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+// Voice notes
+const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+const stop=()=>live&&live.end();
+function voice(q,upd){
+  const box=el('div',{className:'v'});
+  const draw=note=>{
+    box.replaceChildren();const v=V[q.id];
+    if(v){
+      const a=el('audio',{controls:true,src:v.url||(v.url=URL.createObjectURL(v.blob))});a.setAttribute('aria-label','Your voice note');
+      const x=el('button',{type:'button',textContent:'Delete voice note'});
+      x.onclick=async()=>{URL.revokeObjectURL(v.url);delete V[q.id];sent.delete(q.id);await idb(s=>s.delete(vk(q.id)));draw();upd()};box.append(a,x);
+    }else if(!type||!navigator.mediaDevices)box.append(el('span',{className:'m',textContent:'To record a voice answer, open this page in Safari or Chrome.'}));
+    else{const b=el('button',{type:'button'},el('span',{className:'dot'}),'Record a voice answer');b.onclick=()=>go(b);box.append(b);if(note)box.append(el('span',{className:'m',textContent:note}))}
+  };
+  const go=async b=>{
+    stop();b.disabled=true;let st;
+    try{st=await navigator.mediaDevices.getUserMedia({audio:true})}
+    catch(e){return draw(e.name==='NotFoundError'?'No microphone found. You can type instead.':'The microphone is blocked. Allow it in your browser settings, or type instead.')}
+    if(!box.isConnected){st.getTracks().forEach(t=>t.stop());return}
+    const r=new MediaRecorder(st,{mimeType:type,audioBitsPerSecond:48000}),ch=[],t0=Date.now();
+    const sb=el('button',{type:'button',className:'rec'});const left=el('span',{className:'m',textContent:'Up to '+clock(C.maxSeconds)});
+    const tick=()=>{const s=(Date.now()-t0)/1000;sb.textContent='Stop recording  '+clock(s);if(s>=C.maxSeconds)me.end()};
+    const iv=setInterval(tick,250);
+    let fin;const finished=new Promise(z=>fin=z);
+    const me={finished,end(){clearInterval(iv);if(r.state!=='inactive')r.stop()}};live=me;
+    r.ondataavailable=e=>e.data.size&&ch.push(e.data);
+    r.onstop=async()=>{clearInterval(iv);st.getTracks().forEach(t=>t.stop());if(live===me)live=null;
+      const blob=new Blob(ch,{type:type.split(';')[0]});
+      if(blob.size){V[q.id]={blob,s:Math.round((Date.now()-t0)/1000)};sent.delete(q.id);save();await idb(s=>s.put({blob,s:V[q.id].s},vk(q.id)))}
+      draw();upd();fin()};
+    r.start(1000);tick();sb.onclick=()=>me.end();box.replaceChildren(sb,left);sb.focus();
+  };
+  draw();return box;
+}
+
+// The attendant
+const joke=C.attendant!==false,tag=(t,c='')=>el('p',{className:'tag '+c,textContent:t});
+function reply(q){
+  const box=el('div');box.setAttribute('aria-live','polite');let was='';
+  const set=()=>{const t=joke&&q.reply&&has(q)?(Array.isArray(q.reply)?q.reply[q.options.indexOf(S.a[q.id])]||'':q.reply):'';
+    if(t!==was){was=t;box.replaceChildren(...(t?[tag(t,'r')]:[]))}};
+  set();return{box,set};
+}
+function body(q,upd,id){
+  const out=[],R=reply(q);
+  if(q.hint)out.push(el('p',{className:'h',textContent:fill(q.hint)}));
+  if(q.type==='choice'||q.type==='consent'){
+    const multi=q.type==='consent';
+    q.options.forEach((o,i)=>{const t=multi?o.text:o,x=el('input',{type:multi?'checkbox':'radio',name:q.id,id:id+'-'+i,checked:multi?!!S.ok[o.id]:S.a[q.id]===o});
+      x.onchange=()=>{multi?S.ok[o.id]=x.checked:S.a[q.id]=o;save();R.set()};out.push(el('label',{className:'o'},x,el('span',{textContent:t})))});
+    out.push(R.box);return out}
+  const line=['line','email','tel'].includes(q.type);
+  const x=el(line?'input':'textarea',{id,value:S.a[q.id]||'',maxLength:8000});
+  if(line){x.type=q.type==='line'?'text':q.type;x.autocomplete={email:'email',tel:'tel'}[q.type]||'off'}else x.rows=2;
+  x.oninput=()=>{S.a[q.id]=x.value;save();upd()};x.onchange=R.set;out.push(x);
+  if(q.voice!==false)out.push(voice(q,()=>{upd();R.set()}));
+  out.push(R.box);return out;
+}
+function question(p,q){
+  const id='q-'+q.id;
+  if(p.open==='tap'){
+    const st=el('span'),b=el('button',{type:'button'},el('span',{textContent:fill(q.text)}),st),d=el('div',{className:'b',id:id+'-b'}),w=el('div',{className:'q tap'},b,d);
+    const upd=()=>{const h=has(q);w.classList.toggle('has',h);st.textContent=h?'Answered':S.open[q.id]?'Close':'Answer'};
+    d.append(...body(q,upd,id));const f=d.querySelector('textarea,input');f&&f.setAttribute('aria-label',q.text);
+    const show=()=>{d.hidden=!S.open[q.id];b.setAttribute('aria-expanded',!d.hidden);upd()};b.setAttribute('aria-controls',d.id);
+    b.onclick=()=>{S.open[q.id]=!S.open[q.id];save();show();if(!d.hidden&&f)f.focus()};show();return w}
+  const group=q.type==='choice'||q.type==='consent',t=el(group?'div':'label',{textContent:fill(q.text)});
+  if(group){t.className='t';t.id=id+'-t'}else t.htmlFor=id;
+  const w=el('div',{className:'q'},t,...body(q,()=>{},id));if(group){w.setAttribute('role','group');w.setAttribute('aria-labelledby',t.id)}
+  return w;
+}
+function show(n,quiet){
+  S.step=n;save();const p=parts[n];$('intro').hidden=true;$('form').hidden=false;
+  $('prog').replaceChildren(...(parts.length>1?parts.map((_,i)=>el('i',{className:i<=n?'on':''})):[]));
+  $('title').textContent=p.title;$('pintro').textContent=fill(p.intro);$('pintro').hidden=!p.intro;
+  $('qs').replaceChildren(...(joke&&p.aside?[tag(p.aside)]:[]),...p.questions.flatMap(q=>[...(joke&&q.aside?[tag(q.aside)]:[]),question(p,q)]));
+  $('back').hidden=n===0&&mode==='after';$('next').textContent=n===parts.length-1?'Send':'Next';$('msg').textContent='';
+  if(!quiet){scrollTo(0,0);$('title').focus({preventScroll:true})}
+}
+const b64=b=>new Promise((r,j)=>{const f=new FileReader;f.onload=()=>r(f.result.split(',')[1]);f.onerror=j;f.readAsDataURL(b)});
+async function post(d){
+  for(let i=0;;i++)try{
+    const r=await fetch(C.endpoint,{method:'POST',body:JSON.stringify({sid:S.sid,code:S.code,form:mode,version:F.version,...d})}),j=await r.json();
+    if(!j.ok)throw new Error(j.error);return j;
+  }catch(e){if(i>=2)throw e;await new Promise(r=>setTimeout(r,1500*(i+1)))}
+}
+async function send(){
+  const say=t=>$('msg').textContent=t,qs=all(),got=qs.filter(has);
+  if(!got.length)return say('There is nothing to send yet. Answer any one question first.');
+  sending=true;$('next').disabled=$('back').disabled=true;$('qs').inert=true;
+  try{
+    if(!demo){
+      const vs=got.filter(q=>V[q.id]);
+      for(const[i,q]of vs.entries()){if(sent.has(q.id))continue;say(`Sending voice note ${i+1} of ${vs.length}. Keep this page open.`);
+        await post({kind:'voice',qid:q.id,type:V[q.id].blob.type,data:await b64(V[q.id].blob)});sent.add(q.id)}
+      say('Sending your answers.');
+      await post({kind:'answers',consent:S.ok,answers:got.map(q=>({id:q.id,part:q.part,question:fill(q.text),answer:(S.a[q.id]||'').trim(),voice:!!V[q.id],seconds:V[q.id]?V[q.id].s:0})),
+        questions:qs.map(q=>({id:q.id,part:q.part,text:fill(q.text)}))});
+      await wipe();
+    }
+    const n=got.length,k=got.filter(q=>V[q.id]).length;
+    $('form').hidden=true;$('done').hidden=false;
+    $('dh').textContent=demo?'End of the preview':'Thank you. We have it.';
+    $('dp').textContent=`${n} ${n===1?'answer':'answers'}, ${k} with a voice note.`+(demo?' Nothing was sent. Your draft is still on this device.':'');
+    $('dc').textContent=S.code;if(joke){$('dt').textContent='Coat check ticket';$('dg').textContent=F.goodbye[mode];$('dg').hidden=false}
+    $('dn').textContent=(joke?'This ticket is your code. ':'This is your code. ')+'Keep it if you might want to change or withdraw your answers later.'+(C.contact?' Write to '+C.contact+' and include it.':'')+(mode==='before'&&(S.a.session||S.a.email)?' If you come to a session, a short follow-up arrives within twenty-four hours after it.':'');
+    scrollTo(0,0);$('dh').focus({preventScroll:true});
+  }catch(e){say('That did not go through. Your answers are safe on this device. Check your connection and press Send again.')}
+  sending=false;$('next').disabled=$('back').disabled=false;$('qs').inert=false;
+}
+$('next').onclick=async()=>{if(sending)return;if(live){const f=live.finished;stop();await f}S.step<parts.length-1?show(S.step+1):send()};
+$('back').onclick=async()=>{if(live){const f=live.finished;stop();await f}if(S.step>0)show(S.step-1);else{$('form').hidden=true;$('intro').hidden=false;$('start').textContent='Continue';scrollTo(0,0)}};
+$('start').onclick=()=>show(Math.min(S.step,parts.length-1));
+$('clear').onclick=async()=>{await wipe();V={};S=fresh();$('resume').hidden=true;$('start').textContent='Begin'};
+addEventListener('beforeunload',e=>{if(live||sending)e.preventDefault()});
+addEventListener('hashchange',()=>location.reload());
+
+const P=t=>el('p',{textContent:fill(t)});
+$('introA').append(
+ P("You're about to spend {minutes} minutes at a table with a stranger and a machine. Some of what you write here will travel with you into the room. The machine may use details you give below as hints, as questions, as footage on a screen behind your partner. Some of what it builds from your answers will be true. Some of it will be invented. You won't always know which."),
+ P("Please take about fifteen minutes. There are no right answers. Short is fine. Blanks are fine. We will send a short follow-up within twenty-four hours after your session."));
+$('introB').append(
+ P("Written or voice, your call. Most answers can be a voice note instead of text. The piece is about voiced utterance: how you say something matters as much as what you say."),
+ P("If you're filling this out without a specific session booked, hello. The form is also a way to feed material into the piece from a distance. The consent boxes let you say how your answers can travel."));
+$('demo').hidden=!demo;if(joke&&F.sign){$('sign').textContent=F.sign;$('sign').hidden=false}
+if(mode==='after'){$('intro').hidden=true}
+Promise.race([Promise.all(all().map(async q=>{const v=await idb(s=>s.get(vk(q.id)));if(v&&v.blob)V[q.id]=v})),new Promise(r=>setTimeout(r,2000))]).then(()=>{
+  if(mode==='after')show(0,true);
+  else if(Object.values(S.a).some(Boolean)||Object.keys(V).length){$('start').textContent='Continue';$('resume').hidden=false}
+});
+}</script></body></html>
