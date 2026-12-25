@@ -172,6 +172,7 @@ function show(n,quiet){
 }
 const b64=b=>new Promise((r,j)=>{const f=new FileReader;f.onload=()=>r(f.result.split(',')[1]);f.onerror=j;f.readAsDataURL(b)});
 async function post(d){
+  if(C.closed)throw new Error('closed');
   for(let i=0;;i++)try{
     const r=await fetch(C.endpoint,{method:'POST',body:JSON.stringify({sid:S.sid,code:S.code,form:mode,version:F.version,...d})}),j=await r.json();
     if(!j.ok)throw new Error(j.error);return j;
@@ -211,6 +212,11 @@ addEventListener('beforeunload',e=>{if(live||sending)e.preventDefault()});
 addEventListener('hashchange',()=>location.reload());
 
 const P=t=>el('p',{textContent:fill(t)});
+if(C.closed){
+  $('introA').append(el('p',{textContent:'This form is closed for now.',style:'font-size:24px;font-weight:600;line-height:1.3'}),P("We aren't taking new answers at the moment."));
+  $('introB').append(P('If you already sent answers and want to change or withdraw them, write to '+C.contact+' and include your ticket code.'));
+  $('start').hidden=true;document.querySelector('#intro svg').onclick=null;document.querySelector('#intro svg').style.cursor='default';
+}else{
 $('introA').append(
  P("You're about to spend {minutes} minutes at a table with a stranger and a machine. Some of what you write here will travel with you into the room. The machine may use details you give below as hints, as questions, as footage on a screen behind your partner. Some of what it builds from your answers will be true. Some of it will be invented. You won't always know which."),
  P("Please take about fifteen minutes. There are no right answers. Short is fine. Blanks are fine. We will send a short follow-up within twenty-four hours after your session."));
@@ -223,4 +229,4 @@ Promise.race([Promise.all(all().map(async q=>{const v=await idb(s=>s.get(vk(q.id
   if(mode==='after')show(0,true);
   else if(Object.values(S.a).some(Boolean)||Object.keys(V).length){$('start').textContent='Continue';$('resume').hidden=false}
 });
-}</script></body></html>
+}}</script></body></html>
